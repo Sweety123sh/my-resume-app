@@ -1,0 +1,219 @@
+/* Experience.css - Minimal timeline styles */
+
+.experience {
+  padding: var(--space-2xl) 0;
+  background: var(--color-bg-secondary);
+  position: relative;
+}
+
+/* Header - left aligned */
+.experience__header {
+  text-align: left;
+  margin-bottom: var(--space-xl);
+  max-width: 600px;
+}
+
+.experience__label {
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  margin-bottom: var(--space-sm);
+  display: block;
+}
+
+.experience__title {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 8vw, 7rem);
+  font-style: italic;
+  margin-bottom: var(--space-md);
+}
+
+.experience__description {
+  font-size: 1.8rem;
+  font-weight: 300;
+}
+
+/* Timeline container */
+.experience__timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding-left: 50px;
+}
+
+/* Vertical line */
+.experience__timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    var(--color-text-secondary),
+    var(--color-text-muted),
+    transparent
+  );
+}
+
+/* Individual timeline item */
+.timeline-item {
+  position: relative;
+  margin-bottom: var(--space-xl);
+  animation: fadeInUp 0.8s ease both;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Timeline dot */
+.timeline-item__dot {
+  position: absolute;
+  left: -50px;
+  top: 8px;
+  width: 16px;
+  height: 16px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-text-secondary);
+  z-index: 1;
+  
+  transition: all var(--transition-fast);
+}
+
+.timeline-item:hover .timeline-item__dot {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  transform: scale(1.2);
+}
+
+/* Content card */
+.timeline-item__content {
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  padding: var(--space-lg);
+  
+  transition: all var(--transition-base);
+}
+
+.timeline-item:hover .timeline-item__content {
+  border-color: var(--color-border-hover);
+  transform: translateX(10px);
+}
+
+/* Header row */
+.timeline-item__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.timeline-item__role {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--color-text);
+  margin-bottom: var(--space-xs);
+}
+
+.timeline-item__company {
+  font-size: 1.5rem;
+  color: var(--color-text-secondary);
+  font-weight: 400;
+}
+
+.timeline-item__company span {
+  color: var(--color-text-muted);
+}
+
+.timeline-item__duration {
+  font-size: 1.2rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+/* Highlights list */
+.timeline-item__highlights {
+  list-style: none;
+  margin-bottom: var(--space-md);
+}
+
+.timeline-item__highlights li {
+  position: relative;
+  padding-left: var(--space-lg);
+  margin-bottom: var(--space-sm);
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+.timeline-item__highlights li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--color-text-muted);
+}
+
+/* Tech tags */
+.timeline-item__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.timeline-item__tech-tag {
+  font-size: 1.1rem;
+  font-family: var(--font-mono);
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border);
+  
+  transition: all var(--transition-fast);
+}
+
+.timeline-item:hover .timeline-item__tech-tag {
+  border-color: var(--color-border-hover);
+  color: var(--color-text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .experience__timeline {
+    padding-left: 35px;
+  }
+  
+  .experience__timeline::before {
+    left: 4px;
+  }
+  
+  .timeline-item__dot {
+    left: -35px;
+    width: 12px;
+    height: 12px;
+  }
+  
+  .timeline-item__header {
+    flex-direction: column;
+  }
+  
+  .timeline-item:hover .timeline-item__content {
+    transform: translateX(5px);
+  }
+  
+  .timeline-item__content {
+    padding: var(--space-md);
+  }
+}

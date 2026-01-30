@@ -1,0 +1,19 @@
+/* App.css - Main app styles */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding-top: 80px;
+}
+
+/* Section base */
+.section {
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+}

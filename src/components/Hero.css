@@ -1,0 +1,220 @@
+/* Hero.css - Olha-inspired oversized elegant hero */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: 100px;
+}
+
+.hero__container {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  position: relative;
+}
+
+/* Remove the background accent - keep it minimal */
+.hero__bg-accent {
+  display: none;
+}
+
+/* Content */
+.hero__content {
+  max-width: 1000px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Small greeting text */
+.hero__greeting {
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  margin-bottom: var(--space-md);
+  
+  animation: fadeInUp 1s ease both;
+}
+
+/* Name - oversized italic like Olha's */
+.hero__name {
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 15vw, 16rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-md);
+  
+  animation: fadeInUp 1s ease 0.2s both;
+}
+
+/* Title - smaller, understated */
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-lg);
+  
+  animation: fadeInUp 1s ease 0.4s both;
+}
+
+/* Tagline */
+.hero__tagline {
+  font-size: 1.8rem;
+  font-weight: 300;
+  line-height: 1.8;
+  max-width: 550px;
+  margin-bottom: var(--space-xl);
+  
+  animation: fadeInUp 1s ease 0.6s both;
+}
+
+/* Action buttons */
+.hero__actions {
+  display: flex;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+  
+  animation: fadeInUp 1s ease 0.8s both;
+}
+
+/* Button styles - outlined minimal */
+.hero__btn {
+  font-size: 1.2rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  
+  padding: var(--space-md) var(--space-lg);
+  
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  
+  transition: all var(--transition-base);
+}
+
+.hero__btn:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
+  border-color: var(--color-text);
+}
+
+.hero__btn--primary {
+  background: var(--color-text);
+  color: var(--color-bg);
+  border-color: var(--color-text);
+}
+
+.hero__btn--primary:hover {
+  background: transparent;
+  color: var(--color-text);
+}
+
+.hero__btn--secondary {
+  background: transparent;
+}
+
+/* Social links */
+.hero__social {
+  display: flex;
+  gap: var(--space-sm);
+  
+  animation: fadeInUp 1s ease 1s both;
+}
+
+.hero__social-link {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  background: transparent;
+  border: 1px solid var(--color-border);
+  
+  color: var(--color-text-secondary);
+  font-size: 1.8rem;
+  
+  transition: all var(--transition-fast);
+}
+
+.hero__social-link:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
+  border-color: var(--color-text);
+}
+
+/* Scroll indicator - fixed to viewport bottom */
+.hero__scroll {
+  position: fixed;
+  bottom: var(--space-lg);
+  left: var(--space-lg);
+  z-index: 100;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  
+  animation: fadeIn 1s ease 1.5s both;
+  
+  /* Only show when hero section is visible */
+  pointer-events: none;
+}
+
+.hero__scroll span {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  writing-mode: vertical-rl;
+}
+
+.hero__scroll-line {
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(to bottom, var(--color-text-secondary), transparent);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero {
+    padding-top: 80px;
+  }
+  
+  .hero__actions {
+    flex-direction: column;
+  }
+  
+  .hero__btn {
+    text-align: center;
+  }
+  
+  .hero__scroll {
+    display: none;
+  }
+}
+
+/* Hide scroll indicator on short viewports */
+@media (max-height: 700px) {
+  .hero__scroll {
+    display: none;
+  }
+}
+
+/* Hide scroll indicator on medium screens where layout might break */
+@media (max-width: 1024px) {
+  .hero__scroll {
+    display: none;
+  }
+}
